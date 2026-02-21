@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tra L'uss e L'asa - Kitchen Lab a Parma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-dark: #1a0a0a;
+      --bg-card: #2a1515;
+      --bg-card-hover: #351e1e;
+      --accent: #8b0000;
+      --accent-light: #c9a94e;
+      --accent-glow: rgba(139, 0, 0, 0.3);
+      --text: #f5f0e8;
+      --text-muted: #b5a898;
+      --text-dim: #8a7d6d;
+      --border: rgba(201, 169, 78, 0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(26, 10, 10, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      padding: 0.7rem 3rem;
+      background: rgba(26, 10, 10, 0.95);
+    }
+    .navbar .logo {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .navbar .logo span { font-weight: 400; }
+    .navbar nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .navbar nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .navbar nav a:hover { color: var(--text); }
+    .navbar .btn-nav {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .navbar .btn-nav:hover {
+      background: var(--accent-light);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 5px;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      transition: all 0.3s;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, rgba(139, 0, 0, 0.2) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 50%, rgba(201, 169, 78, 0.06) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 50%, rgba(201, 169, 78, 0.06) 0%, transparent 50%),
+                  var(--bg-dark);
+    }
+    .hero .badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--accent);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-light);
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero .subtitle {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .hero .desc {
+      max-width: 550px;
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-primary:hover {
+      background: var(--accent-light);
+      box-shadow: 0 6px 30px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--text);
+      padding: 0.85rem 2rem;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      border-color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .scroll-indicator .arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid var(--text-dim);
+      border-bottom: 2px solid var(--text-dim);
+      transform: rotate(45deg);
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: rotate(45deg) translateY(0); }
+      40% { transform: rotate(45deg) translateY(6px); }
+      60% { transform: rotate(45deg) translateY(3px); }
+    }
+
+    /* Sections */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text h2 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+    .about-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-emoji {
+      font-size: 8rem;
+      filter: grayscale(20%);
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .stat {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-light);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0.3rem;
+    }
+
+    /* Menu */
+    .menu-section {
+      padding: 5rem 2rem;
+      background: linear-gradient(180deg, transparent, rgba(42, 21, 21, 0.5), transparent);
+    }
+    .menu-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .menu-category {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    .menu-category:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(201, 169, 78, 0.2);
+      transform: translateY(-4px);
+    }
+    .menu-category h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent-light);
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item .name {
+      color: var(--text);
+      font-size: 0.9rem;
+      flex: 1;
+      padding-right: 1rem;
+    }
+    .menu-item .price {
+      color: var(--accent-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    /* Hours */
+    .hours-section {
+      padding: 5rem 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+    }
+    .hours-table thead th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .hours-table tbody td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .hours-table tbody tr:hover td {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .hours-table tbody td:first-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .closed { color: var(--text-dim) !important; font-style: italic; }
+
+    /* Reviews */
+    .reviews-section {
+      padding: 5rem 2rem;
+      background: linear-gradient(180deg, transparent, rgba(42, 21, 21, 0.5), transparent);
+    }
+    .reviews-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 169, 78, 0.2);
+    }
+    .review-stars {
+      color: #f5a623;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .review-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .review-author {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    /* Contact */
+    .contact-section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 169, 78, 0.2);
+    }
+    .contact-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .contact-card h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+    .contact-card p {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .contact-card a {
+      color: var(--accent-light);
+      text-decoration: none;
+    }
+    .contact-card a:hover { text-decoration: underline; }
+
+    /* Map */
+    .map-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem 3rem;
+    }
+    .map-wrapper iframe {
+      width: 100%;
+      height: 350px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      filter: brightness(0.8) contrast(1.1);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+    .footer a { color: var(--accent-light); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* WhatsApp float */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+    }
+    .whatsapp-float svg { width: 28px; height: 28px; fill: #fff; }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .navbar { padding: 1rem 1.5rem; }
+      .navbar nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        height: 100vh;
+        background: var(--bg-dark);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        transition: right 0.3s;
+        border-left: 1px solid var(--border);
+      }
+      .navbar nav.open { right: 0; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-visual { order: -1; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+      .stat { padding: 1rem 0.5rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+    }
+    @media (max-width: 480px) {
+      .about-stats { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#" class="logo"><span>Tra L'uss</span> e L'asa</a>
+    <nav id="nav-menu">
+      <a href="#about">Chi Siamo</a>
+      <a href="#menu">Menu</a>
+      <a href="#recensioni">Recensioni</a>
+      <a href="#contatti">Contatti</a>
+      <a href="tel:0521284699" class="btn-nav">Prenota Ora</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">Gastronomia &amp; Osteria</div>
+    <h1>Tra L'uss e L'asa</h1>
+    <p class="subtitle">Kitchen Lab a Parma</p>
+    <p class="desc">Panini d'autore, taglieri di salumi parmigiani e cucina tradizionale emiliana nel centro storico di Parma, alle spalle del Battistero.</p>
+    <div class="hero-buttons">
+      <a href="tel:0521284699" class="btn-primary">&#128222; Prenota Ora</a>
+      <a href="#menu" class="btn-outline">&lt;&gt; Il Nostro Menu</a>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scopri di pi&ugrave;</span>
+      <div class="arrow"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <h2>La Nostra Storia</h2>
+        <p>Tra L'uss e L'asa &egrave; un piccolo locale nel centro storico di Parma, alle spalle del Battistero. Nato come gastronomia con 15 posti a sedere, &egrave; cresciuto fino a diventare un'osteria intima con 16 coperti, mantenendo lo spirito originale di cucina espressa e genuina.</p>
+        <p>Il nome, in dialetto parmigiano, significa "tra l'uscio e l'aia" e richiama l'atmosfera familiare e accogliente di un tempo. Ogni panino viene preparato uno per uno, con materie prime provenienti da piccoli artigiani locali.</p>
+        <p>Verdure dell'orto biologico, vini naturali e birre artigianali: la nostra filosofia &egrave; seguire la stagionalit&agrave; dei prodotti e celebrare le tipicit&agrave; parmigiane.</p>
+      </div>
+      <div class="about-visual">
+        <div class="about-emoji">&#129472;</div>
+      </div>
+    </div>
+    <div class="about-stats fade-in">
+      <div class="stat">
+        <div class="stat-number">16</div>
+        <div class="stat-label">Coperti</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">4.5</div>
+        <div class="stat-label">Valutazione</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Prodotti Locali</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu-section" id="menu">
+    <div class="menu-container">
+      <h2 class="section-title fade-in">Il Nostro Menu</h2>
+      <p class="section-subtitle fade-in">Ingredienti selezionati da piccoli artigiani locali, seguendo la stagionalit&agrave;</p>
+      <div class="menu-grid">
+        <div class="menu-category fade-in">
+          <h3>Panini d'Autore</h3>
+          <div class="menu-item">
+            <span class="name">Il Classico (coppa di Parma, squacquerone, rucola)</span>
+            <span class="price">&euro; 8,00</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Il Crudo (prosciutto crudo di Parma 24 mesi, burrata)</span>
+            <span class="price">&euro; 9,00</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Il Cotto (spalla cotta, salsa verde, cipolla caramellata)</span>
+            <span class="price">&euro; 8,50</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Il Vegetariano (verdure grigliate, stracchino, pesto)</span>
+            <span class="price">&euro; 7,50</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Il Panino del Giorno</span>
+            <span class="price">&euro; 8,00</span>
+          </div>
+        </div>
+        <div class="menu-category fade-in">
+          <h3>Taglieri e Piatti</h3>
+          <div class="menu-item">
+            <span class="name">Tagliere Misto Parmigiano (salumi, Parmigiano, gnocco fritto)</span>
+            <span class="price">&euro; 14,00</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Tagliere di Formaggi</span>
+            <span class="price">&euro; 12,00</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Guancialini di Maiale con Polenta Taragna</span>
+            <span class="price">&euro; 12,00</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Roast Beef con Insalata</span>
+            <span class="price">&euro; 11,00</span>
+          </div>
+        </div>
+        <div class="menu-category fade-in">
+          <h3>Dolci e Bevande</h3>
+          <div class="menu-item">
+            <span class="name">Tiramis&ugrave; Maison</span>
+            <span class="price">&euro; 5,00</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Dolce del Giorno</span>
+            <span class="price">&euro; 5,00</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Lambrusco (calice)</span>
+            <span class="price">&euro; 4,00</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Vino naturale (calice)</span>
+            <span class="price">&euro; 5,00</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Birra artigianale 33cl</span>
+            <span class="price">&euro; 5,00</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Acqua naturale/frizzante</span>
+            <span class="price">&euro; 1,50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orari -->
+  <section class="hours-section" id="orari">
+    <h2 class="section-title fade-in">Orari di Apertura</h2>
+    <p class="section-subtitle fade-in">I posti sono limitati, consigliata la prenotazione</p>
+    <table class="hours-table fade-in">
+      <thead>
+        <tr>
+          <th>Giorno</th>
+          <th>Pranzo</th>
+          <th>Cena</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Luned&igrave;</td><td>12:00 - 15:00</td><td class="closed">Chiuso</td></tr>
+        <tr><td>Marted&igrave;</td><td>12:00 - 15:00</td><td>18:30 - 23:30</td></tr>
+        <tr><td>Mercoled&igrave;</td><td>12:00 - 15:00</td><td>18:30 - 23:30</td></tr>
+        <tr><td>Gioved&igrave;</td><td class="closed">Chiuso</td><td>18:30 - 23:30</td></tr>
+        <tr><td>Venerd&igrave;</td><td>12:00 - 15:00</td><td>18:30 - 00:00</td></tr>
+        <tr><td>Sabato</td><td>12:00 - 15:00</td><td>18:30 - 23:30</td></tr>
+        <tr><td>Domenica</td><td>12:00 - 15:00</td><td class="closed">Chiuso</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Recensioni -->
+  <section class="reviews-section" id="recensioni">
+    <div class="reviews-container">
+      <h2 class="section-title fade-in">Cosa Dicono di Noi</h2>
+      <p class="section-subtitle fade-in">Valutazione media 4.5/5 su oltre 900 recensioni</p>
+      <div class="reviews-grid">
+        <div class="review-card fade-in">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Panini incredibili con ingredienti di altissima qualit&agrave;. Il crudo di Parma 24 mesi &egrave; una poesia. Posto intimo e accogliente, si respira autenticit&agrave;."</p>
+          <p class="review-author">&mdash; Marco R.</p>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Il tagliere misto parmigiano &egrave; da provare assolutamente. Porzioni generose, prodotti eccezionali. I guancialini con polenta taragna sono un capolavoro."</p>
+          <p class="review-author">&mdash; Laura B.</p>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <p class="review-text">"Locale piccolo ma pieno di carattere. Prenotate assolutamente! Il Lambrusco servito al calice &egrave; perfetto con i salumi. Un gioiello nascosto di Parma."</p>
+          <p class="review-author">&mdash; Giovanni T.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contatti -->
+  <section class="contact-section" id="contatti">
+    <h2 class="section-title fade-in">Contattaci</h2>
+    <p class="section-subtitle fade-in">Vieni a trovarci nel centro storico di Parma</p>
+    <div class="contact-grid fade-in">
+      <div class="contact-card">
+        <div class="contact-icon">&#128205;</div>
+        <h3>Indirizzo</h3>
+        <p>Borgo San Biagio, 6/C<br>43121 Parma</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">&#128222;</div>
+        <h3>Telefono</h3>
+        <p><a href="tel:0521284699">0521 284699</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">&#128231;</div>
+        <h3>Email</h3>
+        <p><a href="mailto:info@tralusselasa.it">info@tralusselasa.it</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">&#128247;</div>
+        <h3>Instagram</h3>
+        <p><a href="https://www.instagram.com/tralusselasa/" target="_blank" rel="noopener">@tralusselasa</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <div class="map-wrapper fade-in">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d710.0!2d10.3297311!3d44.8027642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47806ae6296b03ed%3A0x5676b439cbac83d9!2sTra%20L&#39;uss%20e%20L&#39;asa!5e0!3m2!1sit!2sit!4v1700000000000!5m2!1sit!2sit" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Tra L'uss e L'asa &mdash; Borgo San Biagio 6/C, 43121 Parma</p>
+    <p style="margin-top: 0.5rem;">Sito realizzato nell'ambito del <a href="../index.html">Progetto ITIS Leonardo da Vinci Parma</a></p>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/390521284699" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contattaci su WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
