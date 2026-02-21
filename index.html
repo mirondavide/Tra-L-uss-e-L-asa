@@ -496,6 +496,87 @@
       filter: brightness(0.8) contrast(1.1);
     }
 
+    /* Pricing CTA */
+    .pricing-section {
+      padding: 5rem 2rem;
+      display: flex;
+      justify-content: center;
+    }
+    .pricing-card {
+      background: var(--bg-card);
+      border: 2px solid var(--accent-light);
+      border-radius: var(--radius);
+      padding: 3rem;
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 0 40px rgba(201, 169, 78, 0.1);
+      transition: all 0.3s;
+    }
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 60px rgba(201, 169, 78, 0.15);
+    }
+    .pricing-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-light);
+      margin-bottom: 0.5rem;
+    }
+    .pricing-card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .pricing-amount {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 0.5rem;
+    }
+    .pricing-detail {
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      margin-bottom: 2rem;
+    }
+    .pricing-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 2.5rem;
+    }
+    .pricing-features li {
+      padding: 0.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing-features li::before {
+      content: "\2713";
+      color: var(--accent-light);
+      font-weight: 700;
+      margin-right: 0.75rem;
+    }
+    .btn-pricing {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-pricing:hover {
+      background: #a00000;
+      box-shadow: 0 6px 30px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
     /* Footer */
     .footer {
       text-align: center;
@@ -796,6 +877,24 @@
   <div class="map-wrapper fade-in">
     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d710.0!2d10.3297311!3d44.8027642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47806ae6296b03ed%3A0x5676b439cbac83d9!2sTra%20L&#39;uss%20e%20L&#39;asa!5e0!3m2!1sit!2sit!4v1700000000000!5m2!1sit!2sit" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
+
+  <!-- Pricing -->
+  <section class="pricing-section">
+    <div class="pricing-card fade-in">
+      <div class="pricing-label">Sito Web Professionale</div>
+      <h2>Vuoi un sito come questo?</h2>
+      <div class="pricing-amount">&euro; 300</div>
+      <p class="pricing-detail">Pagamento unico &mdash; nessun costo nascosto</p>
+      <ul class="pricing-features">
+        <li>Design personalizzato e responsive</li>
+        <li>Ottimizzato per mobile e desktop</li>
+        <li>Sezioni: menu, orari, contatti, mappa</li>
+        <li>Integrazione Google Maps e WhatsApp</li>
+        <li>Pubblicazione inclusa</li>
+      </ul>
+      <a href="mailto:davidemiron30@gmail.com?subject=Richiesta%20sito%20web&body=Ciao%2C%20sono%20interessato%20alla%20realizzazione%20di%20un%20sito%20web.%20Vorrei%20maggiori%20informazioni." class="btn-pricing">Contattami</a>
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer class="footer">
